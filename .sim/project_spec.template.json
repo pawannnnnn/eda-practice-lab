@@ -1,0 +1,110 @@
+{
+  "_instructions": "Edit this structured profile from your design data and timing reports, then set ready_to_initialize to true and run ./eda init.",
+  "schema_version": 1,
+  "ready_to_initialize": false,
+  "design": {
+    "top": "replace_with_top_module",
+    "technology": "simulated technology",
+    "instances": 100000,
+    "macros": 0,
+    "frequency_mhz": 500,
+    "primary_clock": "core_clk",
+    "modules": [
+      "replace_with_top_module"
+    ]
+  },
+  "ports": [
+    "clk"
+  ],
+  "instances": {
+    "U_LAUNCH": "DFF_X1",
+    "U_COMB": "AOI21_X1",
+    "U_CAPTURE": "DFF_X1"
+  },
+  "cells": {
+    "U_LAUNCH": {
+      "type": "DFF_X1",
+      "area_um2": 1.0,
+      "cell_delay_max_ns": 0.1,
+      "cell_delay_min_ns": 0.03
+    },
+    "U_COMB": {
+      "type": "AOI21_X1",
+      "area_um2": 0.8,
+      "cell_delay_max_ns": 0.3,
+      "cell_delay_min_ns": 0.06
+    },
+    "U_CAPTURE": {
+      "type": "DFF_X1",
+      "area_um2": 1.0,
+      "cell_delay_max_ns": 0.1,
+      "cell_delay_min_ns": 0.03
+    }
+  },
+  "nets": {
+    "n_data": {
+      "fanout": 4,
+      "net_delay_max_ns": 0.1,
+      "net_delay_min_ns": 0.02,
+      "wirelength_um": 100.0,
+      "max_transition_violation": false
+    }
+  },
+  "clocks": {
+    "core_clk": {
+      "period_ns": 2.0,
+      "latency_ns": 0.05,
+      "uncertainty_ns": 0.05,
+      "skew_ns": 0.0,
+      "generated": false,
+      "source": "clk"
+    }
+  },
+  "constraints": {
+    "unconstrained_endpoints": [],
+    "max_transition_violations": 0,
+    "max_capacitance_violations": 0,
+    "max_fanout_violations": 0,
+    "exceptions": []
+  },
+  "timing_paths": [
+    {
+      "id": "P_SETUP_1",
+      "startpoint": "U_LAUNCH/Q",
+      "endpoint": "U_CAPTURE/D",
+      "cell": "U_COMB",
+      "net": "n_data",
+      "launch_clock": "core_clk",
+      "capture_clock": "core_clk",
+      "path_group": "CORE_CLK",
+      "period_ns": 2.0,
+      "setup_ns": 0.08,
+      "hold_ns": 0.05
+    }
+  ],
+  "physical": {
+    "die_um": [
+      1000,
+      1000
+    ],
+    "core_um": [
+      900,
+      900
+    ],
+    "utilization_pct": 65.0,
+    "congestion_pct": 40.0,
+    "wirelength_um": 100.0,
+    "placement_status": "unplaced",
+    "routing_status": "unrouted",
+    "drc_count": 0,
+    "coordinates": {},
+    "power_grid": "not_created"
+  },
+  "power": {
+    "dynamic_mw": 1.0,
+    "leakage_mw": 0.1,
+    "ir_drop_mv": 0.0,
+    "em_violations": null
+  },
+  "history": []
+}
